@@ -55,6 +55,16 @@ Layer::Layer(
 		if (bitmap && bitmap->IsValid())
 			sourceRect = bitmap->Bounds();
 
+		if (offset != NULL) {
+			if (offset->left > frame.right || offset->top > frame.bottom) {
+				offset->left = 0;
+				offset->top = 0;
+			}
+
+			sourceRect.right += offset->left;
+			sourceRect.bottom +=  offset->top;
+		}
+
 		fLayerData = new BBitmap(BRect(frame.LeftTop(),
 			BPoint(max_c(frame.right, sourceRect.right),
 			 max_c(frame.bottom, sourceRect.bottom))), B_RGBA32);
